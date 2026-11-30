@@ -11,9 +11,6 @@ on:
         description: 'Sti til ressursen, f.eks. ./prod-gcp/aapen-utkast.yaml'
         required: true
         type: string
-    secrets:
-      NAIS_DEPLOY_APIKEY:
-        required: true
 
 jobs:
   deploy:
@@ -29,7 +26,6 @@ jobs:
         uses: nais/deploy/actions/deploy@v2
         env:
           REF: ${{ github.sha }}
-          APIKEY: ${{ secrets.NAIS_DEPLOY_APIKEY }}
           CLUSTER: ${{ inputs.cluster }}
           RESOURCE: ${{ inputs.resource }}
           PRINT_PAYLOAD: 'true'

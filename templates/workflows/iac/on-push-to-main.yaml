@@ -1,0 +1,18 @@
+name: Deploy <topic> i dev-gcp
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - <path-to-iac-yaml> # 'dev-gcp/aapen-utkast.yaml'
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    uses: navikt/tms-backend-deploy/.github/workflows/reusable-deploy-iac.yaml@main
+    with:
+      cluster: <cluster> # 'dev-gcp'
+      resource: <path-to-iac-yaml> # 'dev-gcp/aapen-utkast.yaml'
