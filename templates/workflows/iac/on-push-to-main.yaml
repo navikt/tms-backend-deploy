@@ -16,5 +16,3 @@ jobs:
     with:
       cluster: <cluster> # 'dev-gcp'
       resource: <path-to-iac-yaml> # 'dev-gcp/aapen-utkast.yaml'
-    secrets:
-      NAIS_DEPLOY_APIKEY: ${{ secrets.NAIS_DEPLOY_APIKEY }}

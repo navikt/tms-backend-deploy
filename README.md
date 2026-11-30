@@ -129,6 +129,4 @@ jobs:
     with:
       cluster: prod-gcp
       resource: ./prod-gcp/aapen-utkast.yaml
-    secrets:
-      NAIS_DEPLOY_APIKEY: ${{ secrets.NAIS_DEPLOY_APIKEY }}
 ```

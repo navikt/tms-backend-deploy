@@ -26,7 +26,6 @@ jobs:
         uses: nais/deploy/actions/deploy@v2
         env:
           REF: ${{ github.sha }}
-          APIKEY: ${{ secrets.NAIS_DEPLOY_APIKEY }}
           CLUSTER: ${{ inputs.cluster }}
           RESOURCE: ${{ inputs.resource }}
           PRINT_PAYLOAD: 'true'
