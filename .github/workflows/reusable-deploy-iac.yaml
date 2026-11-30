@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: 'Deploy til ${{ inputs.cluster }}'
-        uses: nais/deploy/actions/deploy@v2
+        uses: nais/deploy/actions/deploy@v3
         env:
           REF: ${{ github.sha }}
           CLUSTER: ${{ inputs.cluster }}
