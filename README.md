@@ -8,14 +8,14 @@ of copying the implementation.
 
 Files are in `.github/workflows/`.
 
-| Workflow | Purpose | Required inputs |
-|---|---|---|
-| `reusable-build-and-deploy.yml` | Build, test and publish once, then deploy the same image to the selected clusters. | `clusters`: JSON string, e.g. `'["dev-gcp", "prod-gcp"]'` |
-| `reusable-build-and-test.yml` | Build and test an application. | None |
-| `reusable-deploy-revision.yml` | Build and deploy a specific revision. | `commit`: SHA; `clusters`: JSON string, e.g. `'["dev-gcp"]'` |
-| `reusable-deploy-iac.yml` | Deploy an existing NAIS resource without building an application. | `cluster`: target cluster; `resource`: manifest path |
-| `automerge.yaml.yml` | Merge eligible minor/patch Dependabot PRs. | None |
-| `validate-workflows.yml` | Check workflow syntax in this repository. Not reusable. | None |
+| Workflow                         | Purpose                                                                            | Required inputs                                              |
+|----------------------------------|------------------------------------------------------------------------------------|--------------------------------------------------------------|
+| `reusable-build-and-deploy.yaml` | Build, test and publish once, then deploy the same image to the selected clusters. | `clusters`: JSON string, e.g. `'["dev-gcp", "prod-gcp"]'`    |
+| `reusable-build-and-test.yaml`   | Build and test an application.                                                     | None                                                         |
+| `reusable-deploy-revision.yaml`  | Build and deploy a specific revision.                                              | `commit`: SHA; `clusters`: JSON string, e.g. `'["dev-gcp"]'` |
+| `reusable-deploy-iac.yaml`       | Deploy an existing NAIS resource without building an application.                  | `cluster`: target cluster; `resource`: manifest path         |
+| `automerge.yaml.yaml`            | Merge eligible minor/patch Dependabot PRs.                                         | None                                                         |
+| `validate-workflows.yaml`        | Check workflow syntax in this repository. Not reusable.                            | None                                                         |
 
 The `reusable-` prefix identifies workflows intended to be called by other
 repositories. They run in the calling repository.
@@ -36,7 +36,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: navikt/tms-backend-deploy/.github/workflows/reusable-build-and-deploy.yml@main
+    uses: navikt/tms-backend-deploy/.github/workflows/reusable-build-and-deploy.yaml@main
     with:
       clusters: '["dev-gcp", "prod-gcp"]'
     secrets:
@@ -78,7 +78,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: navikt/tms-backend-deploy/.github/workflows/reusable-build-and-deploy.yml@main
+    uses: navikt/tms-backend-deploy/.github/workflows/reusable-build-and-deploy.yaml@main
     with:
       clusters: '["dev-gcp", "prod-gcp"]'
       frontend-directory: web-app
@@ -95,7 +95,7 @@ jobs:
   build-branch:
     permissions:
       contents: read
-    uses: navikt/tms-backend-deploy/.github/workflows/reusable-build-and-test.yml@main
+    uses: navikt/tms-backend-deploy/.github/workflows/reusable-build-and-test.yaml@main
     with:
       frontend-directory: web-app
     secrets:
@@ -104,7 +104,7 @@ jobs:
 
 ## IaC repositories
 
-Repositories ending in `-iac` can call `reusable-deploy-iac.yml` to deploy an
+Repositories ending in `-iac` can call `reusable-deploy-iac.yaml` to deploy an
 existing manifest without building or publishing a Docker image.
 
 Keep the two caller workflows so changes deploy only to the matching cluster.
@@ -125,7 +125,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: navikt/tms-backend-deploy/.github/workflows/reusable-deploy-iac.yml@main
+    uses: navikt/tms-backend-deploy/.github/workflows/reusable-deploy-iac.yaml@main
     with:
       cluster: prod-gcp
       resource: ./prod-gcp/aapen-utkast.yaml

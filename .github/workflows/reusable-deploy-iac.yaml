@@ -11,9 +11,6 @@ on:
         description: 'Sti til ressursen, f.eks. ./prod-gcp/aapen-utkast.yaml'
         required: true
         type: string
-    secrets:
-      NAIS_DEPLOY_APIKEY:
-        required: true
 
 jobs:
   deploy:
