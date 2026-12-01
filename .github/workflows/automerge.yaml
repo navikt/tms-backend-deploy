@@ -1,4 +1,4 @@
-ame: Automerge Dependabot Prs
+name: Automerge Dependabot Prs
 
 on:
   workflow_call:
