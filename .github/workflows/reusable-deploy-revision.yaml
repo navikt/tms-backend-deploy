@@ -74,21 +74,21 @@ jobs:
         run: pnpm --dir "$FRONTEND_DIRECTORY" install --frozen-lockfile --strict-peer-dependencies=false
         env:
           FRONTEND_DIRECTORY: ${{ inputs.frontend-directory }}
-          NODE_AUTH_TOKEN: ${{ secrets.READER_TOKEN }}
+          NPM_AUTH_TOKEN: ${{ secrets.READER_TOKEN }}
 
       - name: Kjør frontend-tester
         if: inputs.frontend-directory != ''
         run: pnpm --dir "$FRONTEND_DIRECTORY" test
         env:
           FRONTEND_DIRECTORY: ${{ inputs.frontend-directory }}
-          NODE_AUTH_TOKEN: ${{ secrets.READER_TOKEN }}
+          NPM_AUTH_TOKEN: ${{ secrets.READER_TOKEN }}
 
       - name: Bygg frontend-filer
         if: inputs.frontend-directory != ''
         run: pnpm --dir "$FRONTEND_DIRECTORY" build
         env:
           FRONTEND_DIRECTORY: ${{ inputs.frontend-directory }}
-          NODE_AUTH_TOKEN: ${{ secrets.READER_TOKEN }}
+          NPM_AUTH_TOKEN: ${{ secrets.READER_TOKEN }}
 
       - name: Build og push docker-image
         uses: nais/docker-build-push@v0
